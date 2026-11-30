@@ -36,7 +36,31 @@ The planner reviews the forecast every Monday and places orders for the coming w
 - Forecasts for stores that open in the future
 
 ## Open questions (resolved in 1.2-1.4)
-- [ ] Horizon and refresh cadence confirmed
-- [ ] Success metric and target improvement over baseline
+- [x] Horizon and refresh cadence confirmed
+- [x] Success metric and target improvement over baseline
 - [ ] Baseline definition
 - [ ] Constraints (compute, data freshness, ethics/privacy)
+
+## 1.2 Horizon, granularity and success metrics
+
+### Forecast setup
+- **Horizon:** 28 days ahead (four weekly ordering cycles)
+- **Granularity:** store x product family x day
+- **Refresh:** weekly, every Monday, using data through Sunday
+- **Output:** point forecast + 80% prediction interval
+
+### Metrics
+- **Primary: WAPE** = sum(|actual - forecast|) / sum(actual)
+  Volume-weighted, handles zero-sales days, reads as "% of units missed".
+- **Secondary: MASE** = model MAE / seasonal-naive MAE (lag 7)
+  Below 1.0 means we beat the baseline; comparable across series.
+- **Bias** = sum(forecast - actual) / sum(actual)
+  Positive = over-forecasting (spoilage), negative = under (stockouts).
+- **Interval coverage:** share of actuals inside the 80% interval
+  (target 75-85%).
+- **Not used: MAPE** (undefined when actual = 0; small series dominate).
+
+### Targets (confirmed once the baseline is scored)
+- WAPE at least 15% lower than the seasonal-naive baseline
+- MASE below 1.0 for at least 80% of store-family series
+- Absolute bias within 3%
