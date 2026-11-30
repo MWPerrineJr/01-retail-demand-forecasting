@@ -62,8 +62,8 @@
 - [x] Write business question, stakeholder, decision the forecast drives
 - [x] Define horizon (28 days), granularity (store × family × day), WAPE/MASE targets
 - [x] Define seasonal-naïve baseline and the 'good enough' bar (e.g. ≥15% WAPE improvement)
-- [ ] Note constraints: forecast refresh cadence, compute budget
-- [ ] Stage 1 committed to Git
+- [x] Note constraints: forecast refresh cadence, compute budget
+- [x] Stage 1 committed to Git
 
 ### 2. Data collection  _(≈5 h · target Thu Dec 03, 2026)_
 - [ ] Choose dataset (Favorita recommended); record source + license in `docs/data_card.md`

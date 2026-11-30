@@ -38,8 +38,8 @@ The planner reviews the forecast every Monday and places orders for the coming w
 ## Open questions (resolved in 1.2-1.4)
 - [x] Horizon and refresh cadence confirmed
 - [x] Success metric and target improvement over baseline
-- [ ] Baseline definition
-- [ ] Constraints (compute, data freshness, ethics/privacy)
+- [x] Baseline definition
+- [x] Constraints (compute, data freshness, ethics/privacy)
 
 ## 1.2 Horizon, granularity and success metrics
 
