@@ -1,0 +1,27 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+
+# Data and models (data versioned with DVC in Stage 2)
+data/raw/
+data/processed/
+models/*.pkl
+models/*.joblib
+
+# Experiment tracking
+mlruns/
+mlartifacts/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+renv/library/
+
+# Secrets and OS
+.env
+.DS_Store
