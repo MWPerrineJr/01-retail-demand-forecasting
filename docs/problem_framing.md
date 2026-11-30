@@ -64,3 +64,18 @@ The planner reviews the forecast every Monday and places orders for the coming w
 - WAPE at least 15% lower than the seasonal-naive baseline
 - MASE below 1.0 for at least 80% of store-family series
 - Absolute bias within 3%
+
+## 1.3 Baseline and "good enough" bar
+
+### Baseline: seasonal-naive (season = 7 days)
+- Forecast for each day = actual sales on the same weekday in the most
+  recent week before the forecast date (`src/baseline.py`).
+- Why: grocery demand has a strong weekly pattern; zero parameters; it is
+  the forecast a planner could build in a spreadsheet.
+
+### Good-enough bar (scored on the final 28-day hold-out)
+- WAPE at least 15% lower than seasonal-naive
+- MASE below 1.0 for at least 80% of store-family series
+- Absolute bias within 3%
+- If no model clears the bar, recommend the baseline and document why;
+  that is a valid result, not a failure.

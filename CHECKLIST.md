@@ -60,7 +60,7 @@
 
 ### 1. Problem framing  _(≈3 h · target Tue Dec 01, 2026)_
 - [x] Write business question, stakeholder, decision the forecast drives
-- [ ] Define horizon (28 days), granularity (store × family × day), WAPE/MASE targets
+- [x] Define horizon (28 days), granularity (store × family × day), WAPE/MASE targets
 - [ ] Define seasonal-naïve baseline and the 'good enough' bar (e.g. ≥15% WAPE improvement)
 - [ ] Note constraints: forecast refresh cadence, compute budget
 - [ ] Stage 1 committed to Git
@@ -141,7 +141,7 @@
 
 ### Senior practices (checked throughout)
 - [ ] Repo initialised with `uv init`; `pyproject.toml` + `renv.lock` committed
-- [ ] `.gitignore` covers `data/`, `.env`, `mlruns/`, `models/*.pkl`
+- [x] `.gitignore` covers `data/`, `.env`, `mlruns/`, `models/*.pkl`
 - [ ] Global seed fixed (`SEED = 42`) in Python and R
 - [ ] `ruff` + `black` clean; R code follows tidyverse style (`styler`)
 - [ ] `pytest` / `testthat` suites pass (data checks + key functions)
