@@ -79,3 +79,32 @@ The planner reviews the forecast every Monday and places orders for the coming w
 - Absolute bias within 3%
 - If no model clears the bar, recommend the baseline and document why;
   that is a valid result, not a failure.
+
+
+## 1.4 Constraints, risks and ethics
+
+### Operational constraints
+- **Refresh cadence:** weekly (Monday); full pipeline must finish in
+  under 30 minutes on a laptop (Apple Silicon, no GPU).
+- **Data latency:** forecasts use data through the prior Sunday only.
+  No feature may use information not known at the forecast date.
+- **Explainability:** planner must see what drives each forecast
+  (SHAP in Stage 8), not just a number.
+- **Reproducibility:** fixed seeds, locked dependencies (`uv.lock`),
+  raw data versioned with DVC.
+
+### Known data events (verify in Stage 2)
+- Public-sector wages paid on the 15th and last day of each month
+  (possible sales spikes).
+- April 2016 earthquake in Ecuador distorted sales for several weeks.
+- National and local holidays, including transferred holidays.
+- Oil price matters (Ecuador's economy is oil-dependent).
+
+### Ethics, privacy and licensing
+- Data is aggregated by store and product family; no personal data.
+- Use per the Kaggle competition rules; raw data is not committed to
+  GitHub (DVC + `.gitignore`); the repo links to the source instead.
+
+### Out-of-scope risks (noted for the write-up)
+- Shocks not in history (pandemics, new competitors) cannot be forecast.
+- Store openings and closures need manual overrides.

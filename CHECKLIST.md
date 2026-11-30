@@ -61,7 +61,7 @@
 ### 1. Problem framing  _(≈3 h · target Tue Dec 01, 2026)_
 - [x] Write business question, stakeholder, decision the forecast drives
 - [x] Define horizon (28 days), granularity (store × family × day), WAPE/MASE targets
-- [ ] Define seasonal-naïve baseline and the 'good enough' bar (e.g. ≥15% WAPE improvement)
+- [x] Define seasonal-naïve baseline and the 'good enough' bar (e.g. ≥15% WAPE improvement)
 - [ ] Note constraints: forecast refresh cadence, compute budget
 - [ ] Stage 1 committed to Git
 
