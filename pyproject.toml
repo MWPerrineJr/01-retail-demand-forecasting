@@ -10,8 +10,10 @@ dependencies = [
 [dependency-groups]
 dev = [
     "ipykernel>=7.4.0",
+    "kaggle>=2.2.5",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
+    "six>=1.17.0",
 ]
 
 [tool.ruff]
